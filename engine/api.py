@@ -11,13 +11,15 @@ import json
 from collections.abc import Mapping
 from typing import Any
 
-import engine
-from engine.api_views import chain_view, results_view, state_view
-from engine.assess.export import build_export
+from engine import api_study
+from engine.api_views import chain_view, library_view, results_view, state_view
 from engine.content import Content, parse_content
 from engine.game import Game, InvalidPlayError
 from engine.results import Results, compute_results
-from engine.runner import run
+from engine.runner import Play, run
+
+BENCHMARK_PLAYS = (Play(0, "press_note", "D"), Play(1, "mop_up_campaign", "B01"),
+                   Play(2, "contact_tracing", "B01V01"), Play(3, "redirect_stock", "B02"))
 
 
 class Session:
@@ -34,18 +36,32 @@ class Session:
             request = json.loads(request_json)
             result = self.handle(str(request["cmd"]), request.get("args", {}))
             return json.dumps({"ok": True, "result": result})
-        except (InvalidPlayError, KeyError, ValueError) as error:
+        except (InvalidPlayError, KeyError, ValueError, TypeError) as error:
             return json.dumps({"ok": False, "error": str(error)})
 
     def handle(self, cmd: str, args: Mapping[str, Any]) -> Any:
         """Dispatch one command."""
+        content = self.content
         if cmd == "new_game":
-            self.game = Game(self.content, str(args["seed"]))
+            self.game = Game(content, str(args["seed"]))
             self.results = None
             return state_view(self.game, [])
+        if cmd == "get_quiz":
+            return api_study.get_quiz(content, str(args["form"]))
+        if cmd == "grade_quiz":
+            return api_study.grade_quiz(content, str(args["form"]), args["answers"])
+        if cmd == "new_participant_code":
+            return api_study.new_participant_code(list(args["entropy"]))
+        if cmd == "get_concepts":
+            return library_view(content)
+        if cmd == "export_session":
+            finished = self.game is not None and self.game.finished
+            results = self._results(True) if finished else None
+            return api_study.export_session(content, self.game, results, args)
+        if cmd == "sessions_csv":
+            return api_study.sessions_csv(content, list(args["exports"]))
         if cmd == "benchmark":
-            result = run(self.content, str(args["seed"]), [])
-            return {"events": len(result.log), "digest": result.log.digest()}
+            return self._benchmark(str(args["seed"]), str(args.get("kind", "run")))
         game = self._game()
         if cmd == "get_state":
             return state_view(game, [])
@@ -56,9 +72,8 @@ class Session:
         if cmd == "get_chain":
             return chain_view(game, int(args["event_id"]))
         if cmd == "get_diff":
-            return results_view(self.content, game, self._results())
-        if cmd == "export_session":
-            return self._export(args)
+            results = self._results(bool(args.get("surprise", True)))
+            return results_view(content, game, results)
         raise ValueError(f"unknown command: {cmd}")
 
     def _game(self) -> Game:
@@ -66,23 +81,32 @@ class Session:
             raise ValueError("no game in progress; call new_game first")
         return self.game
 
-    def _results(self) -> Results:
+    def _results(self, with_surprise: bool) -> Results:
+        """Results of the finished game; the slow surprise part only when asked for."""
         game = self._game()
         if not game.finished:
             raise ValueError("results are available after the last turn")
-        if self.results is None:
-            self.results = compute_results(self.content, game.sim.result())
-        return self.results
+        cached = self.results
+        if cached is None or (with_surprise and not cached.surprise_done):
+            baseline = None if cached is None else cached.baseline
+            self.results = compute_results(self.content, game.sim.result(), baseline,
+                                           with_surprise)
+            return self.results
+        return cached
 
-    def _export(self, args: Mapping[str, Any]) -> dict[str, Any]:
-        game = self._game()
-        scores: dict[str, Any] = {}
-        if game.finished:
-            results = self._results()
-            scores = {"health": results.health.to_dict(), "ripple": results.ripple.to_dict(),
-                      "ripple_size": results.diff.ripple_size}
-        plays = [{"turn": play.turn, "card_id": play.card_id, "target": play.target}
-                 for play in game.plays]
-        families = {card.id: card.family for card in self.content.cards.values()}
-        return build_export(engine.__version__, self.content.version, game.seed_text, plays,
-                            families, scores, [str(c) for c in args.get("concepts_viewed", [])])
+    def _benchmark(self, seed: str, kind: str) -> dict[str, Any]:
+        """Timing helpers for the performance check (Settings) and the UI test.
+
+        kind "run": one 52-tick run without actions. kind "results": a short
+        scripted game scored against its baseline, with surprise (the slowest
+        thing the results screen does).
+        """
+        if kind == "run":
+            result = run(self.content, seed, [])
+            return {"events": len(result.log), "digest": result.log.digest()}
+        if kind == "results":
+            player = run(self.content, seed, list(BENCHMARK_PLAYS))
+            scored = compute_results(self.content, player)
+            return {"ripple_size": scored.diff.ripple_size,
+                    "noise_runs": int(self.content.theme["scoring"]["surprise_noise_runs"])}
+        raise ValueError(f"unknown benchmark kind: {kind}")

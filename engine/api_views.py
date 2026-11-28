@@ -98,16 +98,26 @@ def chain_view(game: Game, event_id: int) -> dict[str, Any]:
 
 
 def concept_view(content: Content, concept_id: str) -> dict[str, Any] | None:
-    """A concept card with its competency and badge, or None if unknown."""
+    """A concept card with its competency, parameters and badge, or None if unknown."""
     concept = content.concepts.get(concept_id)
     if concept is None:
         return None
-    statuses = [content.parameter_status.get(name, "illustrative")
-                for name in concept.get("parameters", [])]
+    names = list(concept.get("parameters", []))
+    statuses = [content.parameter_status.get(name, "illustrative") for name in names]
     reviewed = concept.get("status") == "reviewed" and all(s == "reviewed" for s in statuses)
+    parameters = [{"name": name, "value": content.params[name],
+                   "unit": content.parameter_units.get(name, ""), "status": status}
+                  for name, status in zip(names, statuses, strict=True)]
     return {"id": concept_id, "title": concept["title"], "body": concept["body"],
-            "badge": "reviewed" if reviewed else "illustrative",
+            "badge": "reviewed" if reviewed else "illustrative", "parameters": parameters,
             "competency": dict(content.competencies[concept["competency"]])}
+
+
+def library_view(content: Content) -> dict[str, Any]:
+    """Every concept card, for the concept library screen (sorted by title)."""
+    views = [concept_view(content, concept_id) for concept_id in content.concepts]
+    return {"concepts": sorted((view for view in views if view is not None),
+                               key=lambda view: str(view["title"]))}
 
 
 def results_view(content: Content, game: Game, results: Results) -> dict[str, Any]:
@@ -129,6 +139,7 @@ def results_view(content: Content, game: Game, results: Results) -> dict[str, An
                    "trust_gain": round(result.trust_gain, 4) + 0.0,
                    "stockouts_added": result.stockouts_added},
         "health_score": results.health.to_dict(), "ripple_score": results.ripple.to_dict(),
+        "surprise_done": results.surprise_done,
         "ripple_size": result.ripple_size,
         "added": dict(sorted(Counter(log.get(i).kind for i in result.only_player).items())),
         "prevented": dict(sorted(Counter(baseline_log.get(i).kind

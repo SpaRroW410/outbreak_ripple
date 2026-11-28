@@ -1,0 +1,172 @@
+[
+  {
+    "id": "b01_herd_threshold",
+    "form": "B",
+    "topic": "herd_immunity",
+    "stem": "An infection has a basic reproduction number (R0) of 5 in an evenly mixing population. About what share of people must be immune to stop sustained transmission?",
+    "options": [
+      "20%",
+      "50%",
+      "80%",
+      "95%"
+    ],
+    "answer": 2,
+    "rationale": "The herd immunity threshold is approximately 1 - 1/R0. With R0 = 5 this is 1 - 1/5 = 0.80, or 80%.",
+    "competency": "comp.disease_dynamics",
+    "difficulty": "apply",
+    "status": "draft"
+  },
+  {
+    "id": "b02_effective_r",
+    "form": "B",
+    "topic": "reproduction_number",
+    "stem": "Closing a school during an outbreak mainly acts by:",
+    "options": [
+      "Lowering R0 of the infection",
+      "Reducing contacts, which lowers the effective reproduction number",
+      "Shortening the infectious period",
+      "Raising the share of people who are immune"
+    ],
+    "answer": 1,
+    "rationale": "R0 is a property of the infection in a fully susceptible population with normal contact patterns. Reducing contacts lowers the effective reproduction number R without changing R0.",
+    "competency": "comp.disease_dynamics",
+    "difficulty": "understand",
+    "status": "draft"
+  },
+  {
+    "id": "b03_iceberg",
+    "form": "B",
+    "topic": "iceberg",
+    "stem": "After an active house-to-house case search, the number of reported cases in a village doubles in one week. The most likely first explanation is:",
+    "options": [
+      "Transmission must have doubled that week",
+      "More of the existing cases are being found",
+      "The case definition must be wrong",
+      "The vaccine has stopped working"
+    ],
+    "answer": 1,
+    "rationale": "Active case search finds cases that were already there but had not been reported. A jump in reported cases right after better case finding does not by itself show that transmission increased.",
+    "competency": "comp.surveillance",
+    "difficulty": "analyse",
+    "status": "draft"
+  },
+  {
+    "id": "b04_reporting_delay",
+    "form": "B",
+    "topic": "reporting_delay",
+    "stem": "A control measure is started today. When is its effect on the curve of reported cases most likely to become visible?",
+    "options": [
+      "Immediately, the same day",
+      "After a delay roughly equal to the incubation period plus the reporting delay",
+      "Only after the outbreak has ended",
+      "Never, because reported cases do not reflect transmission"
+    ],
+    "answer": 1,
+    "rationale": "Reported cases today reflect infections that happened earlier. A measure that reduces transmission shows up in reported cases only after the incubation period and the reporting delay have passed.",
+    "competency": "comp.surveillance",
+    "difficulty": "analyse",
+    "status": "draft"
+  },
+  {
+    "id": "b05_case_fatality",
+    "form": "B",
+    "topic": "case_fatality",
+    "stem": "In an outbreak there are 250 cases and 5 deaths from the disease in a block of 20,000 people. What is the case fatality rate?",
+    "options": [
+      "0.025%",
+      "2%",
+      "5%",
+      "25%"
+    ],
+    "answer": 1,
+    "rationale": "Case fatality rate = deaths from the disease / number of cases x 100 = 5 / 250 x 100 = 2%. Dividing by the block population would give a mortality rate, not a case fatality rate.",
+    "competency": "comp.epidemiological_measures",
+    "difficulty": "apply",
+    "status": "draft"
+  },
+  {
+    "id": "b06_attack_rate",
+    "form": "B",
+    "topic": "attack_rate",
+    "stem": "During an outbreak, 24 of 800 residents of a hostel fall ill. What is the attack rate?",
+    "options": [
+      "0.3%",
+      "3%",
+      "24%",
+      "33%"
+    ],
+    "answer": 1,
+    "rationale": "Attack rate = new cases during the outbreak / population at risk x 100 = 24 / 800 x 100 = 3%.",
+    "competency": "comp.epidemiological_measures",
+    "difficulty": "apply",
+    "status": "draft"
+  },
+  {
+    "id": "b07_coverage_immunity",
+    "form": "B",
+    "topic": "coverage_immunity",
+    "stem": "Two villages both report 85% vaccine coverage. In one, the cold chain failed for several weeks before the sessions. Which statement is most likely true?",
+    "options": [
+      "Both villages have the same level of immunity",
+      "The village with the cold chain failure probably has lower immunity",
+      "The village with the cold chain failure probably has higher immunity",
+      "Coverage figures already account for vaccine potency"
+    ],
+    "answer": 1,
+    "rationale": "Coverage counts doses given, not immunity produced. Vaccine that has lost potency through a cold chain failure protects fewer of the children who receive it.",
+    "competency": "comp.immunisation",
+    "difficulty": "analyse",
+    "status": "draft"
+  },
+  {
+    "id": "b08_cold_chain",
+    "form": "B",
+    "topic": "cold_chain",
+    "stem": "Why can a cold chain failure lead to an outbreak months later, even though sessions continued as planned?",
+    "options": [
+      "Because sessions were cancelled",
+      "Because children received vaccine of reduced potency and stayed susceptible",
+      "Because the cold chain failure itself spreads infection",
+      "Because coverage figures fell"
+    ],
+    "answer": 1,
+    "rationale": "Sessions with damaged vaccine look normal and coverage figures stay high, but fewer children become immune. The gap shows only when the infection arrives.",
+    "competency": "comp.immunisation",
+    "difficulty": "analyse",
+    "status": "draft"
+  },
+  {
+    "id": "b09_investigation",
+    "form": "B",
+    "topic": "outbreak_investigation",
+    "stem": "During an outbreak investigation the team lists every case with age, sex, place, date of onset and symptoms. This list is called a:",
+    "options": [
+      "Line list",
+      "Sampling frame",
+      "Life table",
+      "Cohort register"
+    ],
+    "answer": 0,
+    "rationale": "A line list records one case per row with the key variables. It is the basic working tool for describing an outbreak by time, place and person.",
+    "competency": "comp.outbreak_investigation",
+    "difficulty": "remember",
+    "status": "draft"
+  },
+  {
+    "id": "b10_counterfactual",
+    "form": "B",
+    "topic": "counterfactual",
+    "stem": "Why do epidemiological studies of an intervention use a comparison group?",
+    "options": [
+      "To increase the number of participants",
+      "To estimate what would have happened to the intervention group without the intervention",
+      "To make the study cheaper",
+      "To avoid having to measure outcomes"
+    ],
+    "answer": 1,
+    "rationale": "The outcome without the intervention cannot be observed in the same people at the same time. A comparable group stands in for that counterfactual.",
+    "competency": "comp.causal_reasoning",
+    "difficulty": "understand",
+    "status": "draft"
+  }
+]

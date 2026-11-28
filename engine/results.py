@@ -29,16 +29,23 @@ class Results:
     health: HealthScore
     ripple: RippleScore
     chains: list[ChainExplanation]
+    surprise_done: bool  # False until the noise runs for "surprise" have been made
 
 
 def compute_results(content: Content, player: RunResult, baseline: RunResult | None = None,
                     with_surprise: bool = True) -> Results:
-    """Run the baseline (and noise runs for surprise) and score the player's run."""
+    """Run the baseline (and noise runs for surprise) and score the player's run.
+
+    With `with_surprise=False` no noise runs are made, surprise is 0 and the
+    ripple score total is 0; the UI shows that first and asks again later
+    (each noise run costs as much as a whole game).
+    """
     scoring = content.theme["scoring"]
     if baseline is None:
         baseline = run(content, player.seed_text, [])
     result = diff(player, baseline)
     noise_cases = [result.baseline.cases]
+    surprise_done = with_surprise or result.ripple_size == 0
     if with_surprise and result.ripple_size > 0:
         for noise in range(1, int(scoring["surprise_noise_runs"]) + 1):
             noise_cases.append(outcome(run(content, player.seed_text, [], noise)).cases)
@@ -47,4 +54,4 @@ def compute_results(content: Content, player: RunResult, baseline: RunResult | N
     card_concepts = {card.id: card.concepts for card in content.cards.values()}
     chains = top_chains(player, result, triggers, scoring["chain_event_weights"], card_concepts)
     return Results(baseline, result, public_health_score(result, scoring),
-                   ripple_score(player, result, surprise_value), chains)
+                   ripple_score(player, result, surprise_value), chains, surprise_done)

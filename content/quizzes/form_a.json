@@ -1,0 +1,172 @@
+[
+  {
+    "id": "a01_herd_threshold",
+    "form": "A",
+    "topic": "herd_immunity",
+    "stem": "In a community where people mix evenly, an infection has a basic reproduction number (R0) of 4. About what share of the community must be immune to stop sustained transmission?",
+    "options": [
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+    ],
+    "answer": 2,
+    "rationale": "The herd immunity threshold is approximately 1 - 1/R0. With R0 = 4 this is 1 - 1/4 = 0.75, or 75%.",
+    "competency": "comp.disease_dynamics",
+    "difficulty": "apply",
+    "status": "draft"
+  },
+  {
+    "id": "a02_effective_r",
+    "form": "A",
+    "topic": "reproduction_number",
+    "stem": "An outbreak in a village starts to decline even though R0 of the infection has not changed. Which explanation fits best?",
+    "options": [
+      "The effective reproduction number has fallen below 1",
+      "The incubation period has become longer",
+      "The case fatality rate has risen",
+      "More cases are being reported"
+    ],
+    "answer": 0,
+    "rationale": "An outbreak grows while the effective reproduction number R is above 1 and declines once it falls below 1, for example because fewer susceptible people remain or contacts are reduced. R0 describes a fully susceptible population and does not change with immunity.",
+    "competency": "comp.disease_dynamics",
+    "difficulty": "understand",
+    "status": "draft"
+  },
+  {
+    "id": "a03_iceberg",
+    "form": "A",
+    "topic": "iceberg",
+    "stem": "A district reports 40 cases of an illness that is often mild. Which statement is most likely true?",
+    "options": [
+      "The true number of infections is about 40",
+      "The true number of infections is probably larger than 40",
+      "The true number of infections is probably smaller than 40",
+      "Reported numbers are always exact for notifiable diseases"
+    ],
+    "answer": 1,
+    "rationale": "Reported cases are the visible tip of the iceberg. Mild cases, people who do not seek care and cases that are not reported all stay hidden, so the true number is usually larger.",
+    "competency": "comp.surveillance",
+    "difficulty": "understand",
+    "status": "draft"
+  },
+  {
+    "id": "a04_reporting_delay",
+    "form": "A",
+    "topic": "reporting_delay",
+    "stem": "Why does shortening the delay between illness onset and reporting help outbreak control?",
+    "options": [
+      "It lowers the case fatality rate of the infection",
+      "Control measures can start while the outbreak is still small",
+      "It raises vaccine efficacy",
+      "It reduces the incubation period"
+    ],
+    "answer": 1,
+    "rationale": "During the reporting delay the outbreak keeps growing unseen. Earlier reports allow control measures to start when there are fewer cases and fewer chains of transmission to interrupt.",
+    "competency": "comp.surveillance",
+    "difficulty": "understand",
+    "status": "draft"
+  },
+  {
+    "id": "a05_case_fatality",
+    "form": "A",
+    "topic": "case_fatality",
+    "stem": "In an outbreak there are 200 cases and 4 deaths from the disease in a village of 5,000 people. What is the case fatality rate?",
+    "options": [
+      "0.08%",
+      "2%",
+      "4%",
+      "8%"
+    ],
+    "answer": 1,
+    "rationale": "Case fatality rate = deaths from the disease / number of cases x 100 = 4 / 200 x 100 = 2%. The village population is not used; that would give a mortality rate.",
+    "competency": "comp.epidemiological_measures",
+    "difficulty": "apply",
+    "status": "draft"
+  },
+  {
+    "id": "a06_attack_rate",
+    "form": "A",
+    "topic": "attack_rate",
+    "stem": "During an outbreak, 30 of 600 children in a school fall ill. What is the attack rate among the children?",
+    "options": [
+      "0.5%",
+      "3%",
+      "5%",
+      "20%"
+    ],
+    "answer": 2,
+    "rationale": "Attack rate = new cases during the outbreak / population at risk x 100 = 30 / 600 x 100 = 5%.",
+    "competency": "comp.epidemiological_measures",
+    "difficulty": "apply",
+    "status": "draft"
+  },
+  {
+    "id": "a07_coverage_immunity",
+    "form": "A",
+    "topic": "coverage_immunity",
+    "stem": "A village has 90% vaccine coverage, but the vaccine protects about 85% of those who receive it. Roughly what share of the village is protected by vaccination?",
+    "options": [
+      "About 77%",
+      "About 85%",
+      "About 90%",
+      "About 100%"
+    ],
+    "answer": 0,
+    "rationale": "Protected share is roughly coverage x vaccine efficacy = 0.90 x 0.85 = 0.765, about 77%. Coverage alone overstates immunity because some vaccinated people do not respond.",
+    "competency": "comp.immunisation",
+    "difficulty": "apply",
+    "status": "draft"
+  },
+  {
+    "id": "a08_cold_chain",
+    "form": "A",
+    "topic": "cold_chain",
+    "stem": "Which statement about heat damage to vaccines is correct?",
+    "options": [
+      "Heat damage can be reversed by refrigerating the vaccine again",
+      "Heat damage is cumulative and cannot be reversed",
+      "Heat-damaged vaccine always looks cloudy",
+      "Heat affects only vaccines that have been opened"
+    ],
+    "answer": 1,
+    "rationale": "Exposure to heat reduces potency cumulatively, and the loss cannot be reversed by cooling the vaccine again. Damaged vaccine usually looks the same, which is why temperature monitoring matters.",
+    "competency": "comp.immunisation",
+    "difficulty": "remember",
+    "status": "draft"
+  },
+  {
+    "id": "a09_investigation",
+    "form": "A",
+    "topic": "outbreak_investigation",
+    "stem": "In an outbreak investigation, which step should come before forming hypotheses about the source?",
+    "options": [
+      "Publishing the final report",
+      "Verifying the diagnosis and confirming that an outbreak exists",
+      "Evaluating the long-term control programme",
+      "Testing hypotheses with an analytical study"
+    ],
+    "answer": 1,
+    "rationale": "An investigation starts by verifying the diagnosis and confirming that cases exceed what is expected. Case definition, case finding and descriptive epidemiology follow; hypotheses come after these.",
+    "competency": "comp.outbreak_investigation",
+    "difficulty": "remember",
+    "status": "draft"
+  },
+  {
+    "id": "a10_counterfactual",
+    "form": "A",
+    "topic": "counterfactual",
+    "stem": "A DHO ran a vaccination campaign and cases fell afterwards. What is needed to judge whether the campaign caused the fall?",
+    "options": [
+      "Nothing more; the fall proves the campaign worked",
+      "A comparison with what would have happened without the campaign",
+      "A larger number of vaccinated children",
+      "A survey of health worker satisfaction"
+    ],
+    "answer": 1,
+    "rationale": "Cases may have fallen anyway, for example because the outbreak was already declining. Judging an effect needs a comparison with what would have happened otherwise, which in practice comes from a comparison group.",
+    "competency": "comp.causal_reasoning",
+    "difficulty": "evaluate",
+    "status": "draft"
+  }
+]

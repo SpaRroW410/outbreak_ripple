@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 
 from engine.api import Session
+from engine.assess.schema import validate_export
 from engine.content import Content
 from engine.game import Game, InvalidPlayError
 from engine.runner import run
@@ -70,11 +71,13 @@ def test_api_full_loop_and_export() -> None:
     last = state["feed"][-1]["id"]
     chain = session.handle("get_chain", {"event_id": last})
     assert chain["nodes"][-1]["id"] == last and chain["nodes"][0]["id"] < last
-    export = session.handle("export_session", {"concepts_viewed": ["herd_immunity"]})
-    assert set(export) == {"schema_version", "engine_version", "content_version", "seed",
-                           "plays", "scores", "counters"}
+    reply = session.handle("export_session", {"concepts_viewed": ["herd_immunity"]})
+    export = reply["json"]
+    assert validate_export(export) == []
+    assert export["participant_code"] is None and export["pre"] is None  # not a study session
     assert len(export["plays"]) == 6 and sum(export["counters"]["cards_by_family"].values()) == 6
-    json.dumps(export)  # serialisable
+    assert reply["csv"].count("\n") == 2  # header and one row
+    json.dumps(reply)  # serialisable
 
 
 def test_every_event_kind_has_english_text(content: Content) -> None:

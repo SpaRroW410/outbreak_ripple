@@ -17,6 +17,7 @@ from engine.actions.handlers import HANDLERS
 from engine.actions.ops import OPS, WHERE
 from engine.registry import build_domains
 from tools.content_io import load_bundle
+from tools.validate_study import check_quizzes, check_study
 
 STATUSES = ("illustrative", "sourced", "reviewed")
 SCHEDULABLE_KINDS = ("systems.stock_arrival", "systems.rumour_spread",
@@ -175,24 +176,6 @@ def check_themes_and_strings(bundle: Mapping[str, Any], concepts: set[str],
                 problems.append(f"i18n en: no text for event kind {trigger.event_kind!r}")
 
 
-def check_quizzes(bundle: Mapping[str, Any], competencies: set[str],
-                  problems: list[str]) -> None:
-    """Quiz items (Phase 3). Agent-drafted items must be marked draft."""
-    for item in bundle["quizzes"]:
-        label = f"quiz {item.get('id')}"
-        fields = {"id": str, "stem": str, "options": list, "answer": int, "rationale": str,
-                  "competency": str, "difficulty": str, "form": str, "status": str}
-        if not _require(item, fields, label, problems):
-            continue
-        if item["form"] not in ("A", "B") or item["status"] not in ("draft", "reviewed"):
-            problems.append(f"{label}: form is A or B; status is draft or reviewed")
-        if item["competency"] not in competencies:
-            problems.append(f"{label}: unknown competency {item['competency']!r}")
-        if not 0 <= item["answer"] < len(item["options"]):
-            problems.append(f"{label}: answer must index an option")
-    _unique_ids(bundle["quizzes"], "quizzes", problems)
-
-
 def validate(bundle: Mapping[str, Any]) -> list[str]:
     """All problems found in a bundle (empty list = valid)."""
     problems: list[str] = []
@@ -202,6 +185,7 @@ def validate(bundle: Mapping[str, Any]) -> list[str]:
     check_cards(bundle, concepts, problems)
     check_themes_and_strings(bundle, concepts, problems)
     check_quizzes(bundle, competencies, problems)
+    check_study(bundle, problems)
     return problems
 
 
@@ -213,7 +197,8 @@ def summary(bundle: Mapping[str, Any]) -> str:
             f"{statuses.count('sourced')} sourced, {statuses.count('reviewed')} reviewed), "
             f"{len(bundle['cards'])} cards, {len(bundle['concepts'])} concepts, "
             f"{len(bundle['competencies'])} competencies ({verified} verified), "
-            f"{len(bundle['quizzes'])} quiz items")
+            f"{len(bundle['quizzes'])} quiz items "
+            f"({sum(1 for q in bundle['quizzes'] if q['status'] == 'draft')} draft)")
 
 
 def main() -> int:

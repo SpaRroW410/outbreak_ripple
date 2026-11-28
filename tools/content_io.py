@@ -9,6 +9,7 @@ Bundle layout:
   themes        theme id -> theme
   i18n          language code -> {string id -> text}
   quizzes       list of quiz items
+  study         study setup: consent text, quiz forms, demographics, usability items
 """
 
 from __future__ import annotations
@@ -56,4 +57,5 @@ def load_bundle(content_dir: Path = CONTENT_DIR) -> dict[str, Any]:
         "themes": themes,
         "i18n": i18n,
         "quizzes": _merged_lists(content_dir / "quizzes"),
+        "study": read_json(content_dir / "study" / "study.json"),
     }

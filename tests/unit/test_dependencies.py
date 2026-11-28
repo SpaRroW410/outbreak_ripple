@@ -5,8 +5,8 @@ from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent.parent.parent / "engine"
 LAYERS = ["core", "world", "domains", "actions", "scoring", "assess"]  # low to high
-STDLIB_ONLY_ALLOWED = {"__future__", "collections", "dataclasses", "hashlib", "json", "math",
-                       "random", "statistics", "typing"}
+STDLIB_ONLY_ALLOWED = {"__future__", "collections", "csv", "dataclasses", "hashlib", "io", "json",
+                       "math", "random", "statistics", "typing"}
 
 
 def imports_of(path: Path) -> list[str]:

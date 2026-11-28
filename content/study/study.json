@@ -1,0 +1,87 @@
+{
+  "consent_version": "draft-1",
+  "consent_status": "draft: needs IEC review",
+  "consent_title": "Taking part in the Outbreak Ripple learning study",
+  "consent_paragraphs": [
+    "This is a TEMPLATE. It has not been approved by an Institutional Ethics Committee and must not be used to collect study data until the investigators replace it with the approved text.",
+    "You are invited to take part in a study about learning community medicine with a simulation game. Taking part is voluntary. You may stop at any time, and saying no will not affect your marks or your standing in any way.",
+    "If you agree, you will answer a short quiz, play one round of the game, answer a second short quiz and a few questions about the game. This takes about 30 to 40 minutes.",
+    "The app does not ask for your name, roll number, phone number or e-mail address, and it sends nothing over the internet. Your answers are stored only on this device under a random participant code.",
+    "At the end you can save a file with your answers and give it to the investigator. Only that file is shared, and only if you choose to share it.",
+    "Contact for questions: [name of principal investigator, department, institution, contact details]. Ethics committee: [name and contact of the Institutional Ethics Committee]."
+  ],
+  "agree_label": "I have read the above and I agree to take part",
+  "pre_form": "A",
+  "post_form": "B",
+  "demographics": [
+    {
+      "id": "phase",
+      "label": "MBBS phase (optional)",
+      "options": [
+        "Prefer not to say",
+        "Phase I",
+        "Phase II",
+        "Phase III Part 1",
+        "Phase III Part 2",
+        "Internship",
+        "Other"
+      ]
+    },
+    {
+      "id": "batch",
+      "label": "Batch: year you joined MBBS (optional)",
+      "options": [
+        "Prefer not to say",
+        "2021 or earlier",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026",
+        "Other"
+      ]
+    }
+  ],
+  "likert_labels": [
+    "Strongly disagree",
+    "Disagree",
+    "Neither agree nor disagree",
+    "Agree",
+    "Strongly agree"
+  ],
+  "usability": [
+    {
+      "id": "u01_easy",
+      "text": "The game was easy to use."
+    },
+    {
+      "id": "u02_understood_goal",
+      "text": "I understood what I was trying to achieve."
+    },
+    {
+      "id": "u03_chains_helped",
+      "text": "The chains of cause and effect helped me understand what happened."
+    },
+    {
+      "id": "u04_baseline_helped",
+      "text": "Comparing my run with the no-action run helped me judge my decisions."
+    },
+    {
+      "id": "u05_learned",
+      "text": "I learned something about community medicine from the game."
+    },
+    {
+      "id": "u06_engaging",
+      "text": "I wanted to keep playing."
+    },
+    {
+      "id": "u07_confusing",
+      "text": "Some parts of the game were confusing."
+    },
+    {
+      "id": "u08_recommend",
+      "text": "I would recommend the game to other students."
+    }
+  ],
+  "usability_status": "draft: written for this project, not a validated instrument; the owner may replace it"
+}
