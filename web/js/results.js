@@ -1,6 +1,9 @@
-// Results: scores, comparison with the no-action baseline, top cause chains and export.
+// Results: scores and the comparison with the no-action baseline. The cause chains are on
+// the Explain screen (explain.js). Loaded in two steps: everything except "surprise" first,
+// then the slower noise runs that complete the ripple score.
 
-import { eventText, h, percent, t } from "./dom.js";
+import { h, percent, t } from "./dom.js";
+import { downloadText } from "./download.js";
 
 function comparisonTable(results) {
   const rows = [
@@ -37,65 +40,64 @@ function kindList(titleKey, counts) {
         doses: "…", immune_percent: "…", villages: "…", card: "…" })}`))));
 }
 
-function chainPanel(app, chain, index) {
-  const last = chain.events[chain.events.length - 1];
-  const panel = h("section", { class: "block" },
-    h("ol", { class: "chain" }, chain.events.map((event) => h("li", {},
-      `${t("feed.week", { tick: event.tick })}: ${eventText(event, app.cardNames)}`))),
-    h("button", { type: "button", class: "plain", "data-chain": index, onclick: () => {
-      app.chainEventId = last.id;
-      app.chainReturn = "results";
-      app.show("chain");
-    } }, t("chain.heading")));
-  if (chain.concept) {
-    app.conceptsViewed.add(chain.concept.id);
-    panel.append(h("div", { class: "concept" },
-      h("h3", {}, `${t("results.concept")}: ${chain.concept.title} `,
-        h("span", { class: "tag" }, t(`results.badge.${chain.concept.badge}`))),
-      h("p", {}, chain.concept.body),
-      h("p", { class: "muted" }, t("results.competency", {
-        topic: chain.concept.competency.working_topic }))));
-  }
-  return panel;
+async function exportPlay(app, kind) {
+  const result = await app.engine("export_session", {
+    concepts_viewed: app.current?.concepts_viewed || [] });
+  const stem = `outbreak-ripple-${result.json.seed}`;
+  if (kind === "csv") downloadText(`${stem}.csv`, result.csv, "text/csv");
+  else downloadText(`${stem}.json`, JSON.stringify(result.json, null, 2), "application/json");
 }
 
-async function exportSession(app) {
-  const data = await app.engine("export_session", {
-    concepts_viewed: Array.from(app.conceptsViewed) });
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const link = h("a", { href: URL.createObjectURL(blob),
-    download: `outbreak-ripple-${data.seed}.json` });
-  document.body.append(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(link.href);
+function rippleText(results) {
+  const ripple = results.ripple_score;
+  if (!results.surprise_done) return t("results.ripple_pending");
+  return `${t("results.ripple_detail", ripple)}. ${
+    t("results.ripple_size", { count: results.ripple_size })}.`;
+}
+
+function nextButtons(app) {
+  if (app.current?.mode === "study") {
+    return [h("button", { type: "button", class: "wide", id: "to-posttest",
+      onclick: () => app.studyStep("game_done") }, t("study.to_posttest"))];
+  }
+  return [
+    h("button", { type: "button", class: "plain wide", id: "export",
+      onclick: () => exportPlay(app, "json").catch(() => {}) }, t("results.export")),
+    h("button", { type: "button", class: "plain wide", id: "export-csv",
+      onclick: () => exportPlay(app, "csv").catch(() => {}) }, t("results.export_csv")),
+    h("button", { type: "button", class: "plain wide", id: "again",
+      onclick: () => app.show("home") }, t("results.again"))];
 }
 
 function fill(app, section, results) {
   const health = results.health_score;
-  const ripple = results.ripple_score;
   const parts = [
     h("ul", { class: "stats" },
       h("li", {}, h("strong", { class: health.total >= 0 ? "score good" : "score bad",
         id: "health-score" }, health.total), t("results.health")),
-      h("li", {}, h("strong", { class: "score", id: "ripple-score" }, ripple.total),
-        t("results.ripple"))),
+      h("li", {}, h("strong", { class: "score", id: "ripple-score" },
+        results.surprise_done ? results.ripple_score.total : "…"), t("results.ripple"))),
     h("p", { class: "muted" }, t("results.parts", { deaths: health.deaths_part,
       cases: health.cases_part, coverage: health.coverage_part, equity: health.equity_part })),
-    h("p", { class: "muted" }, `${t("results.ripple_detail", ripple)}. ${
-      t("results.ripple_size", { count: results.ripple_size })}.`),
+    h("p", { class: "muted", id: "ripple-detail", "aria-live": "polite" }, rippleText(results)),
     comparisonTable(results),
-    h("h3", {}, t("results.chains")),
-    h("p", { class: "muted" }, t("results.chain_note")),
-    results.chains.length === 0 ? h("p", {}, t("results.no_chains"))
-      : results.chains.map((chain, index) => chainPanel(app, chain, index)),
+    h("button", { type: "button", class: "wide", id: "to-explain",
+      onclick: () => app.show("explain") }, t("results.explain")),
     kindList("results.prevented", results.prevented),
     kindList("results.added", results.added),
-    h("button", { type: "button", class: "wide", id: "export",
-      onclick: () => exportSession(app).catch(() => {}) }, t("results.export")),
-    h("button", { type: "button", class: "plain wide", id: "again",
-      onclick: () => app.show("home") }, t("results.again"))];
+    nextButtons(app)];
   section.append(...parts.flat().filter((part) => part !== null));
+}
+
+/** Second step: noise runs for "surprise", then update the ripple score in place. */
+function completeRipple(app) {
+  app.engine("get_diff", { surprise: true }).then((results) => {
+    app.results = results;
+    const score = document.getElementById("ripple-score");
+    const detail = document.getElementById("ripple-detail");
+    if (score) score.textContent = results.ripple_score.total;
+    if (detail) detail.textContent = rippleText(results);
+  }).catch(() => {});
 }
 
 /** Results screen; asks the engine for the baseline comparison on first view. */
@@ -105,10 +107,13 @@ export function renderResults(app) {
     section.append(h("p", {}, t("results.not_ready")));
   } else if (app.results) {
     fill(app, section, app.results);
+    if (!app.results.surprise_done) completeRipple(app);
   } else {
-    app.engine("get_diff", {}, "results.working").then((results) => {
+    app.engine("get_diff", { surprise: false }, "results.working").then((results) => {
       app.results = results;
-      if (app.screen === "results") fill(app, section, results);
+      if (app.screen !== "results") return;
+      fill(app, section, results);
+      if (!results.surprise_done) completeRipple(app);
     }).catch(() => {});
   }
   return section;

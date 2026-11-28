@@ -22,7 +22,7 @@ Then run `make check` **before changing anything** and report the result.
 pip install pytest ruff mypy          # dev tools only; the engine has no dependencies
 npm install                           # Pyodide (vendored into dist/) and axe-core
 npm install --no-save playwright && npx playwright install chromium   # once, for `make ui`
-make check                            # everything; about 5 minutes on 4 cores
+make check                            # everything; about 6 minutes on 4 cores
 ```
 
 `make check` runs: lint (ruff), type check (mypy strict), file sizes, content validation,
@@ -80,8 +80,13 @@ If Playwright is already installed globally with its own browser, do not install
 | `engine/domains/` | `systems`, `infectious` (one package per domain) |
 | `engine/actions/` | card effect ops and named handlers |
 | `engine/scoring/` | outcome metrics, counterfactual diff, scores, chain explanations |
-| `engine/api.py` | JSON API used by the web worker (`docs/API.md`) |
-| `content/` | parameters, cards, concepts, competencies, themes, strings |
-| `web/` | presentation only (HTML, CSS, JS, Pyodide worker) |
+| `engine/assess/` | quiz grading, participant codes, export JSON/CSV and its schema |
+| `engine/api.py`, `api_study.py` | JSON API used by the web worker (`docs/API.md`) |
+| `content/` | parameters, cards, concepts, competencies, themes, strings, quizzes, study setup |
+| `web/` | presentation only (HTML, CSS, JS, Pyodide worker, service worker, manifest) |
 | `tools/` | validation, build, experiments, reports |
-| `tests/` | `unit/`, `invariants/` (SDD section 11), `ui/`, `golden/` |
+| `tests/` | `unit/`, `invariants/` (SDD section 11), `ui/` (two browser tests), `golden/` |
+| `.github/workflows/` | `ci.yml` runs `make check`; `pages.yml` publishes `dist/` from `main` |
+
+Study and privacy documents: `docs/CONSENT_TEMPLATE.md` (needs IEC review),
+`docs/EXPORT_FORMAT.md`. Performance on phones: `docs/PERFORMANCE.md`.

@@ -17,7 +17,7 @@ REPORTS = ROOT / "reports"
 TARGET = ROOT / "docs" / "QUALITY_REPORT.md"
 EXPECTED = ("determinism", "stream_isolation", "causality", "causality_brute_force",
             "counterfactual", "conservation", "sanity_epidemic_threshold",
-            "sanity_herd_immunity", "butterfly", "balance", "ui", "performance")
+            "sanity_herd_immunity", "butterfly", "balance", "ui", "ui_study", "performance")
 
 
 def load(name: str) -> dict[str, Any]:
@@ -74,9 +74,16 @@ def render() -> str:
     lines += bullet("UI smoke test", load("ui"),
                     ["viewport", "turns_played", "screens_scanned", "axe_violations",
                      "overflow_at_200", "external_requests", "console_errors", "failures"])
+    lines += bullet("UI study flow, settings, library, offline", load("ui_study"),
+                    ["viewport", "screens_scanned", "axe_violations", "overflow_at_200",
+                     "participant_codes", "export_csv_columns", "library_concepts",
+                     "offline_turn_played", "settings_perf_text", "external_requests",
+                     "console_errors", "failures"])
     lines += bullet("Performance (Pyodide build)", load("performance"),
-                    ["what", "median_ms", "min_ms", "max_ms", "budget_ms", "engine_ready_ms",
-                     "results_screen_ms", "environment", "same_log_as_native_python"])
+                    ["what", "median_ms", "min_ms", "max_ms", "budget_ms",
+                     "results_full_median_ms", "surprise_noise_runs", "engine_ready_ms",
+                     "results_first_step_ms", "results_second_step_ms", "environment", "phone",
+                     "same_log_as_native_python"])
     return "\n".join(lines)
 
 

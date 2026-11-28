@@ -1,12 +1,7 @@
 // Home and Briefing screens.
 
 import { h, percent, t } from "./dom.js";
-
-function randomSeed() {
-  const letters = "abcdefghjkmnpqrstuvwxyz23456789";
-  const values = crypto.getRandomValues(new Uint8Array(6));
-  return Array.from(values, (value) => letters[value % letters.length]).join("");
-}
+import { randomSeed } from "./studyflow.js";
 
 function todaySeed() {
   const now = new Date();
@@ -14,20 +9,44 @@ function todaySeed() {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
-/** Home: start a run from a seed. */
+function continueButton(app) {
+  const current = app.current;
+  if (!current || (current.mode === "play" && !current.seed)) return null;
+  const label = current.mode === "study"
+    ? t("home.continue_study", { code: current.study.participant_code ?? "…" })
+    : t("home.continue", { seed: current.seed, turn: current.turns.length });
+  return h("button", { type: "button", class: "wide", id: "continue",
+    onclick: () => app.resumeRun().catch(() => {}) }, label);
+}
+
+function studyPanel(app) {
+  if (!app.settings.studyMode || app.current?.mode === "study") return null;
+  return h("section", { class: "block stack" },
+    h("h3", {}, t("home.study_heading")),
+    h("p", {}, t("home.study_note")),
+    h("button", { type: "button", class: "wide", id: "start-study",
+      onclick: () => app.studyStep("start").catch(() => {}) }, t("home.start_study")));
+}
+
+/** Home: continue a saved run, start a study session (if enabled) or start a new run. */
 export function renderHome(app) {
-  const input = h("input", { type: "text", id: "seed", value: randomSeed(), autocomplete: "off",
-    autocapitalize: "none", spellcheck: "false", maxlength: "40" });
-  const start = () => app.startGame(input.value.trim() || randomSeed()).catch(() => {});
-  return h("section", { class: "stack" },
+  const section = h("section", { class: "stack" },
     h("h2", {}, t("home.heading")),
     h("p", {}, t("home.intro")),
     h("p", { class: "muted" }, t("app.tagline")),
+    continueButton(app),
+    studyPanel(app));
+  if (app.current?.mode === "study") return section; // one study run at a time
+  const input = h("input", { type: "text", id: "seed", value: randomSeed(), autocomplete: "off",
+    autocapitalize: "none", spellcheck: "false", maxlength: "40" });
+  const start = () => app.startGame(input.value.trim() || randomSeed()).catch(() => {});
+  section.append(
     h("label", { for: "seed" }, t("home.seed_label")),
     input,
     h("button", { type: "button", class: "plain wide", id: "daily",
       onclick: () => { input.value = todaySeed(); } }, t("home.daily")),
     h("button", { type: "button", class: "wide", id: "start", onclick: start }, t("home.start")));
+  return section;
 }
 
 function tile(village) {

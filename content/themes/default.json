@@ -71,7 +71,7 @@
     "weight_equity": 10,
     "coverage_full_marks_gain": 0.1,
     "equity_full_marks_gain": 0.1,
-    "surprise_noise_runs": 5,
+    "surprise_noise_runs": 3,
     "chain_event_weights": {
       "infectious.outbreak_declared": 5,
       "infectious.death_milestone": 6,

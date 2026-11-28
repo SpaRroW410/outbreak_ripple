@@ -2,7 +2,7 @@
 
 An offline, phone-first educational game for MBBS students. You are a District Health Officer in a fictional Indian district. Small decisions ripple through a simulated district, and a no-action baseline run shows what would have happened otherwise.
 
-> **Status: first playable (version 0.2.0, roadmap Phases 0 to 2).** One invented illness ("rash fever"), two simulation domains, 20 action cards, counterfactual results. All medical parameters are **illustrative** and no content has been reviewed yet. Not a clinical tool.
+> **Status: version 0.3.0 (roadmap Phases 0 to 3, Phase 4 build work).** One invented illness ("rash fever"), two simulation domains, 20 action cards, counterfactual results, concept library, an optional study mode (consent template, pre/post quizzes, anonymous JSON/CSV export), offline support. All medical content is **illustrative or draft** and nothing has been reviewed yet; the consent text needs IEC review. Not a clinical tool.
 
 ## Try it
 
@@ -29,7 +29,7 @@ See [`AGENTS.md`](AGENTS.md) for the full setup (Playwright for the browser test
 - **Counterfactual replay.** The same seed is run with and without your actions, so you see exactly what you changed.
 - **Full community medicine, built domain by domain.** Infectious disease epidemiology first, then MCH, nutrition, environment, NCD screening, demography, occupational health and biostatistics.
 - **Offline and private.** No accounts, no tracking, no network calls.
-- **Built-in learning assessment (planned, Phase 3).** Anonymous, local pre/post quizzes with an export file.
+- **Built-in learning assessment.** Optional study mode: consent, anonymous participant code, pre/post quizzes and an export file that stays on the device until the student hands it over.
 
 ## Documents
 
@@ -41,7 +41,10 @@ See [`AGENTS.md`](AGENTS.md) for the full setup (Playwright for the browser test
 | [`docs/CHECKLIST.md`](docs/CHECKLIST.md) | What is done, what is open |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Design decisions (ADRs) |
 | [`docs/API.md`](docs/API.md) | JSON API between UI and engine |
-| [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to edit parameters, cards and concept cards |
+| [`docs/CONTENT_GUIDE.md`](docs/CONTENT_GUIDE.md) | How to edit parameters, cards, concept cards, quizzes and the study setup |
+| [`docs/CONSENT_TEMPLATE.md`](docs/CONSENT_TEMPLATE.md) | Consent template for the study (needs IEC review) |
+| [`docs/EXPORT_FORMAT.md`](docs/EXPORT_FORMAT.md) | What the study export contains, and how to read it in R |
+| [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) | How speed is measured, including on a real phone; publishing on GitHub Pages |
 | [`docs/models/`](docs/models/) | One page per simulation model |
 | [`docs/COUPLING.md`](docs/COUPLING.md) | Which domain reads which state (generated) |
 | [`docs/BUILD_PROMPT.md`](docs/BUILD_PROMPT.md) | Build prompt and hand-off prompt for later sessions |

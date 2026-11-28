@@ -64,6 +64,8 @@ export function renderTurn(app) {
     try {
       app.state = await app.engine("play_turn", { plays }, "turn.working");
       app.feed = app.feed.concat(app.state.feed);
+      app.current.turns.push(plays);
+      app.save();
       app.show("feed");
     } catch {
       play.disabled = false; // the engine's message is shown in the error line

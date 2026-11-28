@@ -1,6 +1,10 @@
-"""Local static server for dist/ (SDD section 12): `python -m tools.serve [port]`.
+"""Local static server for dist/ (SDD section 12): `python -m tools.serve [port] [--lan]`.
 
-Serves on 127.0.0.1 only. Build first with `python -m tools.build_web`.
+Serves on 127.0.0.1 only, unless `--lan` is given: then phones on the same Wi-Fi
+can open http://<this computer's address>:<port>/ to try the game or run
+Settings > Performance check (docs/PERFORMANCE.md). Over plain http on the LAN
+the browser will not install the offline service worker; everything else works.
+Build first with `python -m tools.build_web`.
 """
 
 from __future__ import annotations
@@ -25,10 +29,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 def main() -> None:
     """Serve dist/ until interrupted."""
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    numbers = [arg for arg in sys.argv[1:] if arg.isdigit()]
+    port = int(numbers[0]) if numbers else 8000
+    host = "0.0.0.0" if "--lan" in sys.argv else "127.0.0.1"
     handler = functools.partial(Handler, directory=str(DIST))
-    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
-        print(f"serving {DIST} at http://127.0.0.1:{port}/", flush=True)
+    with http.server.ThreadingHTTPServer((host, port), handler) as server:
+        print(f"serving {DIST} at http://{host}:{port}/", flush=True)
         server.serve_forever()
 
 

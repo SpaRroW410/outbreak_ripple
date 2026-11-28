@@ -57,8 +57,10 @@ build:
 	$(PY) -m tools.build_web
 
 ui: build
+	mkdir -p reports
 	node tests/ui/smoke.mjs > reports/ui_output.txt || (cat reports/ui_output.txt; exit 1)
-	@echo "UI smoke test passed (details in reports/ui.json and reports/performance.json)"
+	node tests/ui/study.mjs > reports/ui_study_output.txt || (cat reports/ui_study_output.txt; exit 1)
+	@echo "UI tests passed (details in reports/ui.json, reports/ui_study.json, reports/performance.json)"
 
 report:
 	$(PY) -m tools.quality_report

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Outbreak Ripple app icon: a drop and its ripples. Original artwork for this project. -->
+  <rect width="512" height="512" rx="96" fill="#0b5c8a"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <circle cx="256" cy="256" r="72" stroke-width="28"/>
+    <circle cx="256" cy="256" r="136" stroke-width="20" stroke-opacity="0.75"/>
+    <circle cx="256" cy="256" r="196" stroke-width="14" stroke-opacity="0.45"/>
+  </g>
+  <circle cx="256" cy="256" r="26" fill="#ffd36e"/>
+</svg>

@@ -44,7 +44,21 @@ explain screen, and which event kinds are hidden from the feed.
 UI text and one sentence per event kind (`event.<kind>`), with `{place}` and payload fields
 as placeholders.
 
-## Quiz items: `content/quizzes/*.json` (Phase 3)
+## Quiz items: `content/quizzes/form_a.json`, `form_b.json`
 
-`id, stem, options[], answer (index), rationale, competency, difficulty, form (A|B), status (draft|reviewed)`.
-Agent-written items are `draft`.
+`id, form (A|B), topic, stem, options[], answer (index from 0), rationale, competency,
+difficulty (remember|understand|apply|analyse|evaluate), status (draft|reviewed)`.
+- The two forms must be **parallel**: each `topic` appears exactly once in form A and once in
+  form B (the validator checks this). Form A is the pre-test, form B the post-test.
+- Agent-written items are `draft`; only the owner sets `reviewed`.
+- Changing an item's options changes what the option indexes in old exports mean: change
+  `content/VERSION` whenever quiz items change.
+
+## Study setup: `content/study/study.json`
+
+Consent text (`consent_title`, `consent_status`, `consent_paragraphs`, `agree_label`,
+`consent_version`), which form is pre and post, demographic questions (`id`, `label`,
+`options`; the first option should be "Prefer not to say"), the five agreement labels and the
+usability statements. The consent text is a template that needs IEC review
+(`docs/CONSENT_TEMPLATE.md`); raise `consent_version` whenever it changes. Update the batch
+years each academic year.

@@ -18,6 +18,7 @@
   --alert: #ffb0b0; --alert-bg: #3a1c1c; --good: #9be0ad; --warn-bg: #3a3215;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; } /* flex containers must still hide */
 html { font-size: 100%; }
 body {
   margin: 0 auto; padding: 0 0.75rem 2rem; max-width: 30rem;
@@ -51,6 +52,9 @@ input[type="checkbox"] { width: 1.4rem; height: 1.4rem; flex: none; }
 #nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
 #nav button { flex: 1 1 auto; padding: 0.5rem 0.6rem; background: transparent; color: var(--accent); }
 #nav button[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+.tools { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.tools button { min-height: 2.75rem; padding: 0.3rem 0.6rem; }
+.tools button[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
 #error:empty, #status:empty { display: none; }
 #error { background: var(--alert-bg); color: var(--alert); border: 0.125rem solid var(--alert);
   padding: 0.5rem; border-radius: 0.4rem; font-weight: 600; }
@@ -90,6 +94,21 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 .concept { background: var(--surface); border-radius: 0.5rem; padding: 0.6rem; }
 .chain { padding-left: 1.2rem; }
 footer { margin-top: 1.5rem; font-size: 0.85rem; color: var(--muted); }
+.question { border: 0.0625rem solid var(--border); border-radius: 0.5rem; padding: 0.5rem; }
+.question legend { font-weight: 600; padding: 0 0.25rem; }
+.option { display: flex; gap: 0.6rem; align-items: center; min-height: 2.75rem; }
+.option input { width: 1.4rem; height: 1.4rem; flex: none; }
+.warning { color: var(--alert); font-weight: 600; }
+.warning:empty { display: none; }
+.warning-tag { color: var(--alert); border-color: var(--alert); }
+.notice { background: var(--surface); border-left: 0.3rem solid var(--accent); padding: 0.5rem; }
+.code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 1.6rem;
+  font-weight: 700; letter-spacing: 0.08em; background: var(--surface); padding: 0.6rem;
+  border-radius: 0.5rem; text-align: center; }
+.perf { white-space: pre-wrap; background: var(--surface); padding: 0.5rem; border-radius: 0.4rem;
+  font-size: 0.85rem; margin: 0; }
+.perf:empty { display: none; }
+.params { font-size: 0.9rem; color: var(--muted); padding-left: 1.2rem; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

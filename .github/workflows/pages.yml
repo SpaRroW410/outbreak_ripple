@@ -1,0 +1,52 @@
+# Publish the static app (dist/) to GitHub Pages (SDD 12).
+# Runs on pushes to main and by hand (Actions tab > pages > Run workflow).
+# One-time setup by the repository owner: Settings > Pages > Source: "GitHub Actions".
+# Pages on a private repository needs a paid GitHub plan; the site itself is public.
+name: pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dev tools
+        run: |
+          python -m pip install pytest ruff mypy
+          npm ci
+      - name: Quick checks before publishing (the full suite runs in the check workflow)
+        run: make lint typecheck sizes content unit
+      - name: Build dist/
+        run: python -m tools.build_web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
