@@ -126,6 +126,14 @@ async function startGame(seed) {
 /** Rebuild the saved game by replaying its turns (the engine is deterministic). */
 async function resumeRun() {
   const current = app.current;
+  if (app.state && app.state.seed === current.seed && current.step === "game") {
+    show(app.state.finished ? "results" : "briefing"); // still loaded: nothing to replay
+    return;
+  }
+  if (current.step === "game" && !current.seed) {
+    await startGame(randomSeed()); // reloaded between the pre-test and the first game state
+    return;
+  }
   if (current.engine_version && current.engine_version !== app.versions.engine_version) {
     app.notice = "app.updated_replay"; // the replay may differ from what was seen before
   }

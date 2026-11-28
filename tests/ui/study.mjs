@@ -130,6 +130,15 @@ async function declineAndSecondCode(page) {
   await page.click("#consent-continue");
   codes.push((await page.textContent("#participant-code")).trim());
   run.check(codes[0] !== codes[1], "two sessions must get different participant codes");
+  // A reload just after the pre-test, before the game existed, must start the game.
+  await page.evaluate(() => {
+    const key = "outbreak-ripple.current.v1";
+    const current = JSON.parse(window.localStorage.getItem(key));
+    Object.assign(current, { step: "game", seed: null, turns: [] });
+    window.localStorage.setItem(key, JSON.stringify(current));
+  });
+  await page.reload();
+  await page.waitForSelector("#go-turn", { timeout: 120000 });
 }
 
 async function offline(page) {

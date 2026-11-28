@@ -8,7 +8,9 @@ const PRECACHE = __PRECACHE__;
 const CACHE = `outbreak-ripple-${BUILD_ID}`;
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE))
+  // cache: "reload" skips the browser's HTTP cache, so a new build never mixes in old files.
+  const requests = PRECACHE.map((url) => new Request(url, { cache: "reload" }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests))
     .then(() => self.skipWaiting()));
 });
 
