@@ -39,13 +39,34 @@ If the full results work is too slow on the target phones (say over 10 seconds),
 `scoring.surprise_noise_runs` in `content/themes/default.json` (each run removed saves
 about one "52-week run"). 0 turns the surprise factor off (ripple score then shows 0).
 
-## First load on 4G
+## First load on 4G (`make firstload`, not part of `make check`)
 
-Not measured yet. The download is about 14 MB (mostly Pyodide); after the first visit the
-service worker keeps everything on the device. To measure: Chrome DevTools > Network >
-throttling "Fast 4G" with "Disable cache" and the service worker bypassed
-(Application > Service workers > Bypass for network), then reload and read the time until
-the home screen shows. Then reload again without bypass to see the cached load.
+`tests/ui/firstload.mjs` loads the built app through a throttling proxy, because Chromium's
+own network and CPU throttling does not reach the web worker that downloads Pyodide. Each
+response waits one round trip, then all responses share one link. The two link profiles are
+this project's assumptions, not measured networks: "4G" 9 Mbit/s with 60 ms round trip, and
+"slow 4G" 1.6 Mbit/s with 150 ms. Each runs with and without gzip, because it was not
+checked whether GitHub Pages compresses `.wasm` files. "Engine ready" means Pyodide, the
+engine and the content are loaded. Desktop CPU, so a phone adds Pyodide start-up time.
+
+Measured 2026-12-24 (budget 10 s):
+
+| Link | gzip | Downloaded | Engine ready, first visit | Repeat visit |
+|---|---|---|---|---|
+| 4G | yes | 6.5 MB | 9.9 s | 2.8 s, 0 bytes downloaded |
+| 4G | no | 13.7 MB | 15.9 s | 2.8 s, 0 bytes |
+| slow 4G | yes | 6.5 MB | 36.6 s | 2.6 s, 0 bytes |
+| slow 4G | no | 13.7 MB | 72.4 s | 2.5 s, 0 bytes |
+
+The home screen itself appears within 0.5 to 1.8 s; the engine keeps loading behind it.
+Before ADR-023 the first visit downloaded everything twice (27.5 MB without gzip), because
+the service worker fetched all files again while the page was still loading them.
+
+What would make the first load smaller (not done; each needs a decision): check that the
+host serves `.wasm` gzipped or Brotli-compressed; remove unused modules from Pyodide's
+`python_stdlib.zip` (2.5 MB, already compressed); show the home screen and briefing text
+while the engine loads (already the case) and tell students to open the app once on Wi-Fi
+before a session.
 
 ## Publishing on GitHub Pages (owner, one time)
 

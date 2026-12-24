@@ -163,3 +163,14 @@ chains with their concept cards; "Concepts" (header) lists all concept cards wit
 parameters (value, unit, status). Opening a concept card in either place counts as viewed.
 The library and settings are hidden while a study session is on a non-game step, so the
 pre-test cannot be looked up.
+
+## ADR-023: Register the service worker after the engine has loaded
+Context: `make firstload` showed a first visit downloading everything twice (27.5 MB for a
+13.7 MB build): the service worker registered at start-up and fetched all files with the HTTP
+cache bypassed while the page was still loading them.
+Decision: the page registers the service worker only once the worker reports the engine
+ready, and the install revalidates each file (`cache: "no-cache"`) instead of bypassing the
+HTTP cache. Unchanged files come back as "304 Not Modified" from the browser's HTTP cache.
+Consequences: the first visit downloads the build once; a new build still cannot mix in
+stale files; offline use starts a few seconds later on the first visit (after the engine has
+loaded instead of during loading).

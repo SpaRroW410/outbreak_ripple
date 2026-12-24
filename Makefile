@@ -5,7 +5,8 @@ PY ?= python3
 PYTEST = $(PY) -m pytest -q
 
 .PHONY: check lint typecheck sizes content coupling unit determinism isolation causality \
-        counterfactual conservation sanity butterfly balance build ui report serve golden clean
+        counterfactual conservation sanity butterfly balance build ui report serve golden clean \
+        firstload
 
 check: lint typecheck sizes content coupling unit determinism isolation causality \
        counterfactual conservation sanity butterfly balance build ui report
@@ -61,6 +62,10 @@ ui: build
 	node tests/ui/smoke.mjs > reports/ui_output.txt || (cat reports/ui_output.txt; exit 1)
 	node tests/ui/study.mjs > reports/ui_study_output.txt || (cat reports/ui_study_output.txt; exit 1)
 	@echo "UI tests passed (details in reports/ui.json, reports/ui_study.json, reports/performance.json)"
+
+firstload: build
+	node tests/ui/firstload.mjs > reports/firstload_output.txt || (cat reports/firstload_output.txt; exit 1)
+	@echo "first-load numbers in reports/firstload.json (not part of make check)"
 
 report:
 	$(PY) -m tools.quality_report

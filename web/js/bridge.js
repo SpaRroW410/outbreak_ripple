@@ -8,7 +8,15 @@ let nextId = 1;
 /** Milliseconds the engine took for the most recent command (for the performance test). */
 export const timings = {};
 
+let markReady;
+/** Resolves once Pyodide, the engine and the content are loaded in the worker. */
+export const engineReady = new Promise((resolve) => { markReady = resolve; });
+
 worker.addEventListener("message", (message) => {
+  if (message.data.ready) {
+    markReady();
+    return;
+  }
   const { id, reply, ms, cmd } = message.data;
   const pending = waiting.get(id);
   if (!pending) return;

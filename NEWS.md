@@ -1,5 +1,14 @@
 # News
 
+## 2026-12-24
+
+- Fixed: a first visit downloaded the whole app twice (the service worker fetched every
+  file again while the page was loading it). It now registers after the engine has loaded
+  and revalidates instead of re-downloading (ADR-023). First download: 13.7 MB, or 6.5 MB
+  with gzip (was 27.5 MB / 13.1 MB).
+- New: `make firstload` measures the first and repeat load through a throttling proxy
+  (not part of `make check`). Numbers in docs/PERFORMANCE.md.
+
 ## 2026-11-28: version 0.3.0 (Phase 3 and Phase 4 build work)
 
 - Study mode (Settings switch, off by default): consent screen with template text that
