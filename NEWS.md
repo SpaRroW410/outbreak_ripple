@@ -1,5 +1,10 @@
 # News
 
+## 2026-12-25
+
+- New: `make policy` (part of `make check`): a rule-of-thumb player beats random play on
+  96.5% of 200 seeds, median health score 12.4 against 0.2 (ADR-024). No rules changed.
+
 ## 2026-12-24
 
 - Fixed: a first visit downloaded the whole app twice (the service worker fetched every

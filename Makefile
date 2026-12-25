@@ -6,10 +6,10 @@ PYTEST = $(PY) -m pytest -q
 
 .PHONY: check lint typecheck sizes content coupling unit determinism isolation causality \
         counterfactual conservation sanity butterfly balance build ui report serve golden clean \
-        firstload
+        firstload policy
 
 check: lint typecheck sizes content coupling unit determinism isolation causality \
-       counterfactual conservation sanity butterfly balance build ui report
+       counterfactual conservation sanity butterfly balance policy build ui report
 	@echo "make check: ALL PASSED"
 
 lint:
@@ -53,6 +53,9 @@ butterfly:
 
 balance:
 	$(PYTEST) tests/invariants/test_balance.py
+
+policy:
+	$(PYTEST) tests/invariants/test_policy.py
 
 build:
 	$(PY) -m tools.build_web
