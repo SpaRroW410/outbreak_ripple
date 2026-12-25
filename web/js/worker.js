@@ -20,6 +20,7 @@ async function start() {
 }
 
 const ready = start();
+ready.then(() => self.postMessage({ ready: true })).catch(() => {});
 
 self.addEventListener("message", async (message) => {
   const { id, request } = message.data;

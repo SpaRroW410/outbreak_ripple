@@ -17,7 +17,8 @@ REPORTS = ROOT / "reports"
 TARGET = ROOT / "docs" / "QUALITY_REPORT.md"
 EXPECTED = ("determinism", "stream_isolation", "causality", "causality_brute_force",
             "counterfactual", "conservation", "sanity_epidemic_threshold",
-            "sanity_herd_immunity", "butterfly", "balance", "ui", "ui_study", "performance")
+            "sanity_herd_immunity", "butterfly", "balance", "policy", "ui", "ui_study",
+            "performance")
 
 
 def load(name: str) -> dict[str, Any]:
@@ -71,6 +72,10 @@ def render() -> str:
     lines += bullet("Balance (random-policy runs)", load("balance"),
                     ["runs", "top_runs", "limit", "max_card_share_in_top", "card_share_in_top",
                      "family_share_in_top", "family_share_in_all", "score_quantiles"])
+    lines += bullet("Skill: sensible policy against random play (health score)", load("policy"),
+                    ["seeds", "sensible_beats_random_share", "sensible", "random",
+                     "sensible_deaths_averted", "random_deaths_averted",
+                     "sensible_cases_averted", "random_cases_averted"])
     lines += bullet("UI smoke test", load("ui"),
                     ["viewport", "turns_played", "screens_scanned", "axe_violations",
                      "overflow_at_200", "external_requests", "console_errors", "failures"])

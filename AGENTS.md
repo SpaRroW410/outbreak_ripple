@@ -27,7 +27,8 @@ make check                            # everything; about 6 minutes on 4 cores
 
 `make check` runs: lint (ruff), type check (mypy strict), file sizes, content validation,
 coupling doc freshness, unit tests, determinism, stream isolation, causality, counterfactual,
-conservation, model sanity, butterfly, balance, web build, UI smoke test, quality report.
+conservation, model sanity, butterfly, balance, skill (sensible vs random play), web build,
+UI tests, quality report. `make firstload` (first-load timing) is separate.
 Single targets: `make unit`, `make butterfly`, `make ui`, ... (see `Makefile`).
 Measured numbers land in `reports/` and `docs/QUALITY_REPORT.md` (generated; do not edit).
 If Playwright is already installed globally with its own browser, do not install it again.

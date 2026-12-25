@@ -1,7 +1,7 @@
 // App shell: holds UI state, switches screens, saves the run in progress, and wraps engine
 // calls. Presentation only: every rule of the game and of grading lives in the Python engine.
 
-import { call, timings } from "./bridge.js";
+import { call, engineReady, timings } from "./bridge.js";
 import { h, setStrings, t } from "./dom.js";
 import { renderExplain } from "./explain.js";
 import { renderChain, renderFeed } from "./feed.js";
@@ -194,7 +194,7 @@ async function main() {
   document.getElementById("disclaimer").textContent = t("app.disclaimer");
   document.getElementById("version").textContent = t("home.version", {
     engine: build.engine_version, content: build.content_version });
-  registerServiceWorker();
+  engineReady.then(registerServiceWorker);
   if (app.current?.mode === "study") await resumeRun();
   else show("home");
 }
